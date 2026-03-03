@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Muak ♥️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Indie+Flower&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #f8bbd0;
+      font-family: "Indie Flower", cursive;
+      text-align: center;
+      color: #5a3900;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: linear-gradient(135deg, #fce4ec 0%, #ffb7c1 100%);
+    }
+
+    .carta {
+      max-width: 520px;
+      width: 90%;
+    }
+
+    .sobre {
+      background: #fff8e1;
+      border-radius: 15px;
+      padding: 20px;
+      padding-left: 70px;
+      padding-right: 70px;
+      cursor: pointer;
+      box-shadow: 0 15px 18px rgba(0,0,0,0.18);
+      display: inline-block;
+      transition: transform 0.25s;
+      animation: latido 2s infinite;
+    }
+
+    .sobre:hover { transform: scale(1.08); }
+
+    .sobre img { width: 110px; margin: 8px 0; }
+
+    @keyframes latido {
+      0% { transform: scale(1); }
+      25% { transform: scale(1.05); }
+      50% { transform: scale(1); }
+      75% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .mensaje {
+      margin-top: 20px;
+      padding: 80px 60px 60px 60px;
+      background: #fff8e1;
+      border-radius: 20px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+      animation: aparecer 1s ease-in-out;
+      position: relative;
+      overflow: visible;
+      background-image: url("marco.png");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: 100% 100%;
+    }
+
+    .mensaje .contenido {
+      position: relative;
+      z-index: 2;
+    }
+
+    .mensaje h2 { 
+      color: #ff668a; 
+      font-size: 32px; 
+      margin: 0 0 12px 0; 
+      position: relative;
+      top: 10px; 
+    }
+
+    .mensaje p { 
+      margin: 10px auto; 
+      font-size: 18px; 
+      line-height: 1.5; 
+      max-width: 420px;
+    }
+
+    .mensaje .pd { 
+      font-style: italic; 
+      color: #444; 
+      font-size: 16px; 
+      margin-top: 12px; 
+    }
+
+    .chimmy-flor {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 12px;
+      margin-top: 20px;
+      position: relative;
+    }
+
+    .chimmy {
+      width: 200px;
+    }
+
+    .flor-chimmy {
+      width: 200px;
+      margin-top: -25px;
+      animation: balanceo 4s ease-in-out infinite;
+    }
+
+    @keyframes balanceo {
+      0%   { transform: rotate(0deg); }
+      50%  { transform: rotate(12deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    .oculto { display: none; }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: scale(0.9); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width:420px) {
+      .chimmy { width: 120px; }
+      .flor-chimmy { width: 150px; margin-top: -30px; }
+      .mensaje { padding: 70px 20px 50px 20px; }
+      .mensaje h2 { font-size: 26px; top: 8px; }
+      .mensaje p { font-size: 16px; max-width: 90%; }
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="musica" loop class="oculto">
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="carta">
+    <div class="sobre" id="sobre" onclick="abrirCarta()">
+      <p><strong>De:</strong> Brayan</p>
+      <p><strong>Para:</strong> Mi Yui ♥️</p>
+      <img src="https://cdn-icons-png.flaticon.com/512/561/561127.png" alt="Sobre">
+      <p>¡Ábreme!</p>
+    </div>
+
+    <div class="mensaje oculto" id="mensaje">
+      <div class="contenido">
+        <h2>Solo porque sí...</h2>
+        <p>
+          Este pequeño detalle es solo una forma de recordarte  
+          lo especial que eres para mí y lo mucho que significas en mi vida. 
+          Me siento profundamente agradecido por tener a mi lado a 
+          una mujer tan maravillosa, que con el tiempo conquistó mi corazón
+          y le dió un nuevo sentido a mi mundo.
+        </p>
+        <p>
+          Gracias por cada risa compartida, por tu cariño sincero 
+          y por todos los recuerdos tan bonitos que hemos construido juntos.
+        </p>
+        <p class="pd">♥️ Con mucho cariño, de parte de tu novio. ♥️</p>
+
+        <div class="chimmy-flor">
+          <img src="gatito.png" alt="gatito" class="chimmy">
+          <img src="flores.png" alt="flores" class="flor-chimmy">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function abrirCarta() {
+      document.getElementById("sobre").style.display = "none";
+      document.getElementById("mensaje").classList.remove("oculto");
+      const musica = document.getElementById("musica");
+      musica.play().catch(()=>{});
+    }
+  </script>
+</body>
+</html>
